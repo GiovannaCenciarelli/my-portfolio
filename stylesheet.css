@@ -921,3 +921,550 @@ img {
         align-items: flex-start;
     }
 }
+
+/* Freelance & Certificações */
+.freelance-card,
+.cert-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.freelance-card .project-desc {
+    flex: 1;
+}
+
+.site-btn {
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 10px 22px;
+}
+
+.cert-card {
+    border-top-color: #ff9900;
+}
+
+.cert-card .project-icon {
+    color: #ff9900;
+}
+
+.freelance-card .project-tags {
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   Paleta azul-escuro para botões e header
+   ========================================= */
+:root {
+    --navy: #0b2545;
+    --navy-dark: #061a33;
+    --navy-mid: #13315c;
+    --navy-soft: #eaf0f8;
+    --shadow-navy: 0 10px 24px rgba(11, 37, 69, 0.22);
+}
+
+.btn-primary,
+.contact-link,
+.site-btn {
+    background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%);
+    color: #fff;
+    box-shadow: var(--shadow-navy);
+}
+
+.btn-primary:hover,
+.contact-link:hover,
+.site-btn:hover {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    box-shadow: 0 14px 30px rgba(11, 37, 69, 0.3);
+}
+
+.btn-secondary {
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-secondary:hover {
+    background-color: var(--navy);
+    color: #fff;
+}
+
+/* Destaque USP */
+.usp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 16px 6px 6px;
+    margin-bottom: 16px;
+    background: #fff;
+    border: 1px solid rgba(11, 37, 69, 0.1);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+    font-size: 14px;
+    color: var(--text-body);
+}
+
+.usp-badge strong {
+    color: var(--navy);
+}
+
+.usp-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, #1a4b8c 0%, var(--navy) 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+}
+
+.usp-highlight {
+    position: relative;
+    background: #fff;
+}
+
+.usp-mark-lg {
+    float: right;
+    font-size: 16px;
+    padding: 6px 16px;
+    margin-left: 12px;
+}
+
+/* Faixa de destaques */
+.stats-strip {
+    max-width: var(--max-width);
+    margin: -40px auto 10px;
+    padding: 22px 28px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-dark) 100%);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 18px 40px rgba(11, 37, 69, 0.25);
+    position: relative;
+    z-index: 2;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #fff;
+}
+
+.stat-item i {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--navy);
+}
+
+.stat-item strong {
+    display: block;
+    font-size: 22px;
+    line-height: 1.1;
+}
+
+.stat-item span {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* Prévias dos sites */
+.site-thumb {
+    display: block;
+    margin: -24px -24px 18px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.site-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.5s ease;
+}
+
+.freelance-card:hover .site-thumb img {
+    transform: scale(1.06);
+}
+
+/* Voltar ao topo */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: var(--shadow-navy);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: var(--transition);
+    z-index: 999;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--navy-dark);
+}
+
+.footer {
+    background: var(--navy-dark);
+}
+
+@media (max-width: 992px) {
+    .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+        margin: 0 20px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .usp-badge {
+        font-size: 12px;
+    }
+}
+
+/* Ajustes: faixa clara, sem amarelo, logo da USP */
+.usp-badge {
+    padding: 7px 18px 7px 14px;
+}
+
+.usp-logo {
+    height: 22px;
+    width: auto;
+    display: inline-block;
+}
+
+.usp-logo-lg {
+    float: right;
+    height: 40px;
+    margin-left: 14px;
+}
+
+.stats-strip {
+    background: #fff;
+    border: 1px solid rgba(11, 37, 69, 0.08);
+    box-shadow: 0 14px 34px rgba(11, 37, 69, 0.08);
+}
+
+.stat-item {
+    color: var(--navy);
+}
+
+.stat-item i,
+.stat-logo {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--navy-soft);
+    color: var(--navy);
+}
+
+.stat-logo img {
+    width: 34px;
+    height: auto;
+}
+
+.stat-item span {
+    color: var(--text-muted);
+}
+
+.stat-item + .stat-item {
+    border-left: 1px solid rgba(11, 37, 69, 0.08);
+    padding-left: 18px;
+}
+
+@media (max-width: 992px) {
+    .stat-item + .stat-item { border-left: none; padding-left: 0; }
+}
+
+.usp-badge .usp-logo { height: 26px; }
+.usp-badge { font-size: 14.5px; }
+
+/* Logos das certificações e DNA Women */
+.cert-logo {
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.cert-logo-square {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+}
+
+.cert-logo-wide {
+    height: 22px;
+    width: auto;
+    margin-top: 2px;
+}
+
+.cert-insper { border-top-color: #e4002b; }
+.cert-fgv { border-top-color: #1d4f91; }
+
+.dna-logo {
+    height: 44px;
+    width: auto;
+    margin-bottom: 14px;
+}
+
+/* Selo da USP maior e com mais destaque */
+.usp-badge {
+    gap: 14px;
+    padding: 10px 24px 10px 18px;
+    font-size: 16px;
+    border: 1.5px solid rgba(11, 37, 69, 0.14);
+    box-shadow: 0 8px 22px rgba(11, 37, 69, 0.08);
+}
+
+.usp-badge .usp-logo { height: 32px; }
+
+.usp-badge strong {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .usp-badge { font-size: 13px; padding: 8px 16px 8px 12px; }
+    .usp-badge strong { font-size: 14px; }
+    .usp-badge .usp-logo { height: 26px; }
+}
+
+/* =========================================
+   Responsivo: celular e tablet
+   ========================================= */
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--primary-color);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--primary-color);
+    font-size: 20px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.menu-toggle:hover,
+.header.menu-open .menu-toggle {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+@media (max-width: 992px) {
+    :root { --header-height: 72px; }
+
+    .header {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding: 12px 20px;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+        padding: 6px 12px;
+    }
+
+    .menu-toggle { display: inline-flex; }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+        background: #fff;
+        box-shadow: 0 14px 24px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+        max-height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    }
+
+    .header.menu-open .navbar {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .navbar a {
+        padding: 13px 4px;
+        font-size: 16px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar a:last-child { border-bottom: none; }
+    .navbar a::after { display: none; }
+
+    .header-buttons { gap: 10px; }
+
+    .hero-section {
+        padding: calc(var(--header-height) + 28px) 20px 50px;
+        min-height: auto;
+    }
+
+    .stats-strip { margin: 10px 20px; }
+}
+
+@media (max-width: 768px) {
+    :root { --header-height: 68px; }
+
+    .header { padding: 10px 16px; }
+
+    .linkedin-btn { width: 40px; height: 40px; font-size: 20px; }
+    .menu-toggle { width: 40px; height: 40px; font-size: 18px; }
+
+    .download-btn {
+        width: auto;
+        padding: 9px 14px;
+        font-size: 14px;
+    }
+
+    .hero-section { gap: 24px; padding-bottom: 36px; }
+
+    .profile-pic { width: 200px; height: 200px; }
+
+    .hero-subtitle { font-size: 17px; }
+
+    .hero-info {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .info-item { width: auto; }
+
+    .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 12px;
+        padding: 18px 16px;
+        margin: 6px 16px 10px;
+    }
+
+    .stat-item { gap: 10px; }
+    .stat-item i,
+    .stat-logo { width: 40px; height: 40px; font-size: 17px; }
+    .stat-logo img { width: 28px; }
+    .stat-item strong { font-size: 18px; }
+    .stat-item span { font-size: 12px; }
+
+    .container { padding: 0 14px 10px; }
+
+    .section-card {
+        padding: 22px 16px;
+        margin-bottom: 20px;
+    }
+
+    .section-title { font-size: 22px; }
+
+    .projects-grid { grid-template-columns: 1fr; gap: 16px; }
+
+    .site-thumb { margin: -20px -20px 16px; }
+
+    .site-btn { width: 100%; }
+
+    .usp-logo-lg { height: 30px; }
+
+    .back-to-top { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+}
+
+@media (max-width: 480px) {
+    :root { --header-height: 64px; }
+
+    .download-label { display: none; }
+
+    .download-btn {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        font-size: 16px;
+    }
+
+    .hero-section { padding: calc(var(--header-height) + 22px) 14px 30px; }
+
+    .hero-title { font-size: 30px; }
+
+    .profile-pic { width: 170px; height: 170px; }
+
+    .objective-card { padding: 16px; gap: 12px; }
+
+    .usp-badge {
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 16px;
+        text-align: center;
+    }
+
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+
+    .timeline-content { padding: 16px; }
+}
+
+@media (max-width: 360px) {
+    .hero-title { font-size: 26px; }
+    .stats-strip { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .hero-content > .objective-card {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        font-size: 14px;
+        margin-bottom: 1rem !important;
+    }
+
+    .hero-content > .objective-card .objective-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 18px;
+    }
+
+    .usp-badge { gap: 8px 10px; padding: 10px 14px; }
+    .usp-badge > span { flex-basis: 100%; }
+}

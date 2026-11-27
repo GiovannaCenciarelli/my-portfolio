@@ -95,3 +95,27 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+// Header compacto e botão de voltar ao topo ao rolar
+const headerEl = document.querySelector('.header');
+const backToTop = document.querySelector('.back-to-top');
+function onScrollUi() {
+    const y = window.scrollY;
+    if (headerEl) headerEl.classList.toggle('scrolled', y > 40);
+    if (backToTop) backToTop.classList.toggle('visible', y > 600);
+}
+window.addEventListener('scroll', onScrollUi, { passive: true });
+onScrollUi();
+
+// Menu sanduíche no celular
+const menuToggle = document.querySelector('.menu-toggle');
+if (menuToggle && headerEl) {
+    const setMenu = (open) => {
+        headerEl.classList.toggle('menu-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        menuToggle.querySelector('i').className = open ? 'fas fa-xmark' : 'fas fa-bars';
+    };
+    menuToggle.addEventListener('click', () => setMenu(!headerEl.classList.contains('menu-open')));
+    document.querySelectorAll('.navbar a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    window.addEventListener('resize', () => { if (window.innerWidth > 992) setMenu(false); });
+}
